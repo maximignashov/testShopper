@@ -117,6 +117,14 @@ header {
   gap: 10px;
   font-weight: 550;
 }
+.payer-name {
+  text-align: left;
+}
+.payer-name small {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 450;
+}
 .company > svg {
   color: var(--muted);
 }
@@ -786,16 +794,23 @@ footer {
     font-size: 12px;
   }
   ol {
-    display: flex;
-    container-type: inline-size;
-    flex-direction: column;
-    gap: 14px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
   }
-  li {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    font-size: 13px;
+  ol li,
+  ol li:first-child,
+  ol li:last-child {
+    display: grid;
+    grid-template-rows: 21px auto;
+    align-content: start;
+    justify-items: center;
+    text-align: center;
+    gap: 7px;
+    white-space: normal;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
   }
   li span {
     width: 21px;
@@ -805,10 +820,13 @@ footer {
   li:not(:last-child):after,
   li:first-child:after,
   li:nth-child(3):after {
-    width: 2px;
-    height: 10px;
-    top: 23px;
-    left: 9.5px;
+    width: calc(100% - 29px);
+    height: 2px;
+    top: 10px;
+    left: calc(50% + 15px);
+  }
+  .payer-name small {
+    font-size: 10px;
   }
   .bill {
     display: block;
@@ -921,5 +939,28 @@ footer {
   }
   .progress:before {
     width: 23%;
+  }
+}
+@media (max-width: 375px) {
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  ol li,
+  ol li:first-child,
+  ol li:last-child {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    font-size: 12px;
+  }
+  li:not(:last-child):after,
+  li:first-child:after,
+  li:nth-child(3):after {
+    width: 2px;
+    height: 4px;
+    top: 22px;
+    left: 9.5px;
   }
 }

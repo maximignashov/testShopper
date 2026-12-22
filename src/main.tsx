@@ -39,7 +39,10 @@ function Header() {
           <span className="avatar">
             <Building2 size={19} />
           </span>
-          <span>{payer.name}</span>
+          <span className="payer-name">
+            {payer.name}
+            <small>Реквизиты плательщика</small>
+          </span>
           <ChevronDown size={16} />
         </button>
         <dialog
@@ -191,7 +194,9 @@ function Summary({
             <strong>{money(total)}</strong>
             <p>
               За {count} из {items.length} позиций.{" "}
-              {index === 3 ? "Остальное — отдельно." : "Итог может измениться."}
+              {index === 3
+                ? "Остальное — отдельно."
+                : "Стоимость оставшейся позиции уточняется."}
             </p>
             <a
               href={"./" + order.invoice.filename}
@@ -264,7 +269,7 @@ function Row({ item }: { item: Item }) {
                 .replace("-", "–")
                 .split(" после ")[0]
             }
-            <small>после оплаты</small>
+            <small> после оплаты</small>
           </>
         ) : (
           "Уточняется"
@@ -305,7 +310,7 @@ function Positions({ model }: { model: ReturnType<typeof getOrder> }) {
             </button>
           ))}
         </div>
-        <label className="search">
+        <div className="search">
           <Search size={17} />
           <input
             aria-label="Поиск по товарам"
@@ -318,7 +323,7 @@ function Positions({ model }: { model: ReturnType<typeof getOrder> }) {
               <X size={16} />
             </button>
           )}
-        </label>
+        </div>
       </div>
       {rows.length ? (
         <table aria-label="Товарные позиции">
@@ -362,7 +367,7 @@ function Positions({ model }: { model: ReturnType<typeof getOrder> }) {
           Подобрано {count} из {items.length}
           <small>Позиции без цены в итог не входят.</small>
         </div>
-        {count > 0 && <strong>Итого по заявке · {money(total)}</strong>}
+        {count > 0 && <strong>По подобранным позициям · {money(total)}</strong>}
       </div>
     </section>
   );
